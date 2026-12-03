@@ -1,0 +1,13 @@
+services:
+  cassandra:
+    build: .
+    environment:
+      CASSANDRA_CLUSTER_NAME: EngineLab
+      MAX_HEAP_SIZE: 1024M
+      HEAP_NEWSIZE: 256M
+    ports:
+      - '127.0.0.1::9042'
+    volumes:
+      - dados:/var/lib/cassandra
+volumes:
+  dados:
